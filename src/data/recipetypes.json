@@ -1,0 +1,12 @@
+[
+  { "id": "breakfast", "name": "Breakfast", "examples": ["Nasi Lemak", "Roti Canai"] },
+  { "id": "rice", "name": "Rice Dishes", "examples": ["Nasi Kerabu", "Nasi Ayam"] },
+  { "id": "noodles", "name": "Noodles", "examples": ["Char Kway Teow", "Laksa Sarawak"] },
+  { "id": "soups", "name": "Soups", "examples": ["Sup Tulang", "Bak Kut Teh"] },
+  { "id": "mains", "name": "Main Dishes", "examples": ["Ayam Masak Merah", "Rendang Daging"] },
+  { "id": "seafood", "name": "Seafood", "examples": ["Ikan Bakar", "Sambal Udang"] },
+  { "id": "vegetables", "name": "Vegetable Dishes", "examples": ["Sayur Lodeh", "Kangkung Belacan"] },
+  { "id": "snacks", "name": "Snacks", "examples": ["Karipap", "Cucur Udang"] },
+  { "id": "desserts", "name": "Desserts", "examples": ["Cendol", "Kuih Lapis"] },
+  { "id": "drinks", "name": "Drinks", "examples": ["Teh Tarik", "Air Bandung"] }
+]
