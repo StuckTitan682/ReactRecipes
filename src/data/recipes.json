@@ -4,11 +4,16 @@
     "title": "Nasi Lemak",
     "type": "rice",
     "image": "nasi-lemak",
-    "ingredients": ["Rice", "Coconut milk", "Sambal", "Eggs"],
+    "ingredients": [
+      "Rice",
+      "Coconut milk",
+      "Sambal",
+      "Eggs"
+    ],
     "instructions": [
       "Cook the rice with coconut milk.",
       "Prepare the sambal.",
-      "Serve with eggs."
+      "Serve with boiled eggs."
     ]
   },
   {
@@ -16,7 +21,12 @@
     "title": "Roti Canai",
     "type": "breakfast",
     "image": "roti-canai",
-    "ingredients": ["Flour", "Water", "Salt", "Ghee"],
+    "ingredients": [
+      "Flour",
+      "Water",
+      "Salt",
+      "Ghee"
+    ],
     "instructions": [
       "Mix the ingredients into a dough.",
       "Rest and flatten the dough.",
@@ -24,55 +34,82 @@
     ]
   },
   {
-  "id": "default-3",
-  "title": "Char Kway Teow",
-  "type": "noodles",
-  "image": "chat-kway-teow",
-  "ingredients": ["Flat rice noodles", "Prawns", "Eggs", "Bean sprouts", "Soy sauce", "Garlic"],
-  "instructions": [
-    "Heat oil and sauté garlic.",
-    "Add prawns and cook until done.",
-    "Add eggs, noodles, and soy sauce.",
-    "Stir-fry with bean sprouts until cooked."
-  ]
-},
-{
-  "id": "default-4",
-  "title": "Ayam Masak Merah",
-  "type": "mains",
-  "image": "ayam-masak-merah",
-  "ingredients": ["Chicken", "Chilli paste", "Tomato sauce", "Onion", "Garlic", "Ginger"],
-  "instructions": [
-    "Season and fry the chicken.",
-    "Sauté onion, garlic, and ginger.",
-    "Add chilli paste and tomato sauce.",
-    "Simmer with the chicken until fully cooked."
-  ]
-},
-{
-  "id": "default-5",
-  "title": "Kuih Lapis",
-  "type": "desserts",
-  "image": "kuih-lapis",
-  "ingredients": ["Rice flour", "Tapioca flour", "Coconut milk", "Sugar", "Food colouring"],
-  "instructions": [
-    "Mix the flour, coconut milk, and sugar into a smooth batter.",
-    "Divide the batter and add colouring.",
-    "Steam alternating layers until each layer sets.",
-    "Cool completely before slicing."
-  ]
-},
-{
-  "id": "default-6",
-  "title": "Nasi Kerabu",
-  "type": "rice",
-  "image": "nasi-kerabu",
-  "ingredients": ["Rice", "Butterfly pea flowers", "Cucumber", "Long beans", "Fresh herbs", "Grilled chicken"],
-  "instructions": [
-    "Steep butterfly pea flowers in water.",
-    "Cook the rice using the blue flower water.",
-    "Slice the vegetables and herbs.",
-    "Serve the rice with vegetables and cooked grilled chicken."
-  ]
-}
+    "id": "default-3",
+    "title": "Char Kway Teow",
+    "type": "noodles",
+    "image": "char-kway-teow",
+    "ingredients": [
+      "Flat rice noodles",
+      "Prawns",
+      "Eggs",
+      "Bean sprouts",
+      "Soy sauce",
+      "Garlic"
+    ],
+    "instructions": [
+      "Heat oil and sauté garlic.",
+      "Add prawns and cook until done.",
+      "Add eggs, noodles and soy sauce.",
+      "Stir-fry with bean sprouts until cooked."
+    ]
+  },
+  {
+    "id": "default-4",
+    "title": "Ayam Masak Merah",
+    "type": "mains",
+    "image": "ayam-masak-merah",
+    "ingredients": [
+      "Chicken",
+      "Chilli paste",
+      "Tomato sauce",
+      "Onion",
+      "Garlic",
+      "Ginger"
+    ],
+    "instructions": [
+      "Season and fry the chicken.",
+      "Sauté onion, garlic and ginger.",
+      "Add chilli paste and tomato sauce.",
+      "Simmer with the chicken until fully cooked."
+    ]
+  },
+  {
+    "id": "default-5",
+    "title": "Kuih Lapis",
+    "type": "desserts",
+    "image": "kuih-lapis",
+    "ingredients": [
+      "Rice flour",
+      "Tapioca flour",
+      "Coconut milk",
+      "Sugar",
+      "Food colouring"
+    ],
+    "instructions": [
+      "Mix the flour, coconut milk and sugar into a smooth batter.",
+      "Divide the batter and add colouring.",
+      "Steam alternating layers until each layer sets.",
+      "Cool completely before slicing."
+    ]
+  },
+  {
+    "id": "default-6",
+    "title": "Nasi Kerabu",
+    "type": "rice",
+    "image": "nasi-kerabu",
+    "ingredients": [
+      "Rice",
+      "Butterfly pea flowers",
+      "Cucumber",
+      "Long beans",
+      "Fresh herbs",
+      "Grilled chicken"
+    ],
+    "instructions": [
+      "Steep butterfly pea flowers in water.",
+      "Cook the rice using the blue flower water.",
+      "Slice the vegetables and herbs.",
+      "Serve with the vegetables and cooked grilled chicken."
+    ]
+  }
 ]

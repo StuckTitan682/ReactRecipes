@@ -1,17 +1,16 @@
-import { Text, View, StyleSheet } from "react-native";
+import { router } from 'expo-router';
+import HomeScreen from './HomeScreen';
 
 export default function Index() {
   return (
-    <View style={styles.container}>
-      <Text>Edit src/app/index.tsx to edit this screen.</Text>
-    </View>
+    <HomeScreen
+      onAdd={() => router.push('/add-recipe')}
+      onOpen={recipe =>
+        router.push({
+          pathname: '/recipes/[id]',
+          params: { id: recipe.id },
+        })
+      }
+    />
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-});
