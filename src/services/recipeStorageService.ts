@@ -1,54 +1,70 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import defaultRecipes from '../data/recipes.json';
 
+import defaultRecipes from '../data/recipes.json';
 import type { Recipe } from '../models/Recipe';
 
-const STORAGE_KEY = '@user_recipes';
+const CUSTOM_KEY = '@custom_recipes';
+const DELETED_KEY = '@deleted_recipe_ids';
+const OVERRIDES_KEY = '@recipe_overrides';
 
-export const getRecipes = async (): Promise<Recipe[]> => {
-  try {
-    const data = await AsyncStorage.getItem(STORAGE_KEY);
+// Read and parse data from AsyncStorage
+async function readStorage<T>(
+  key: string,
+  fallback: T
+): Promise<T> {
+  const data = await AsyncStorage.getItem(key);
 
-    const customRecipes: Recipe[] = data ? JSON.parse(data) : [];
+  return data ? (JSON.parse(data) as T) : fallback;
+}
 
-    return [...defaultRecipes, ...customRecipes];
-  } catch (error) {
-    console.error('Error loading recipes:', error);
-    throw error;
-  }
-};
+// Get all recipes
+export async function getRecipes(): Promise<Recipe[]> {
+  const [customRecipes, deletedIds, overrides] = await Promise.all([
+    readStorage<Recipe[]>(CUSTOM_KEY, []),
+    readStorage<string[]>(DELETED_KEY, []),
+    readStorage<Record<string, Recipe>>(OVERRIDES_KEY, {}),
+  ]);
 
-export const addRecipe = async (
+  const allRecipes: Recipe[] = [
+    ...defaultRecipes,
+    ...customRecipes,
+  ];
+
+  return allRecipes
+    .filter(recipe => !deletedIds.includes(recipe.id))
+    .map(recipe => overrides[recipe.id] ?? recipe);
+}
+
+// Add a new recipe
+export async function addRecipe(
   recipe: Omit<Recipe, 'id'>
-): Promise<Recipe> => {
-  try {
-    const data = await AsyncStorage.getItem(STORAGE_KEY);
+): Promise<Recipe> {
+  const customRecipes = await readStorage<Recipe[]>(
+    CUSTOM_KEY,
+    []
+  );
 
-    const customRecipes: Recipe[] = data ? JSON.parse(data) : [];
+  const newRecipe: Recipe = {
+    ...recipe,
+    id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
+  };
 
-    const newRecipe: Recipe = {
-      ...recipe,
-      id: `custom-${Date.now()}`,
-    };
+  await AsyncStorage.setItem(
+    CUSTOM_KEY,
+    JSON.stringify([...customRecipes, newRecipe])
+  );
 
-    const updatedRecipes = [...customRecipes, newRecipe];
+  return newRecipe;
+}
 
-    await AsyncStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify(updatedRecipes)
-    );
-
-    return newRecipe;
-  } catch (error) {
-    console.error('Error saving recipe:', error);
-    throw error;
-  }
-};
-
-// Update a recipe
+// Update a user-created recipe
 export async function updateRecipe(
   recipe: Recipe
 ): Promise<void> {
+  if (!recipe.id.startsWith('custom-')) {
+    throw new Error('Default recipes cannot be edited.');
+  }
+
   const overrides = await readStorage<Record<string, Recipe>>(
     OVERRIDES_KEY,
     {}
@@ -63,10 +79,14 @@ export async function updateRecipe(
   );
 }
 
-// Delete a recipe
+// Delete a user-created recipe
 export async function deleteRecipe(
   id: string
 ): Promise<void> {
+  if (!id.startsWith('custom-')) {
+    throw new Error('Default recipes cannot be deleted.');
+  }
+
   const deletedIds = await readStorage<string[]>(
     DELETED_KEY,
     []

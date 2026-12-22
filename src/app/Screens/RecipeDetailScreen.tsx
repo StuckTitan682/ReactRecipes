@@ -109,13 +109,15 @@ export default function RecipeDetailScreen({
   };
 
   const handleEdit = () => {
-    if (!recipe) return;
+  if (!recipe || !recipe.id.startsWith('custom-')) return;
 
-    router.push({
-      pathname: '/edit-recipe/[id]',
-      params: { id: recipe.id },
-    });
-  };
+  router.push({
+    pathname: '/edit-recipe/[editRecipeId]',
+    params: {
+      editRecipeId: recipe.id,
+    },
+  });
+};
 
   const handleDelete = () => {
     if (!recipe || deleting) return;
