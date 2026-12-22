@@ -1,14 +1,14 @@
 import { router } from 'expo-router';
-import HomeScreen from './HomeScreen';
+import HomeScreen from './Screens/HomeScreen';
 
 export default function Index() {
   return (
     <HomeScreen
-      onAdd={() => router.push('/add-recipe')}
+      onAdd={() => router.push('/Screens/AddRecipeScreen')}
       onOpen={recipe =>
         router.push({
-          pathname: '/recipes/[id]',
-          params: { id: recipe.id },
+          pathname: '/recipes/[recipeId]',
+          params: { recipeId: recipe.id },
         })
       }
     />

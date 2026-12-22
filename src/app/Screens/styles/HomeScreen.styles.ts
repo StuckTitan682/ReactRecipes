@@ -142,11 +142,6 @@ export const styles = StyleSheet.create({
     flexShrink: 0,
   },
 
-  imagePlaceholder: {
-    backgroundColor: colors.primaryLight,
-    borderRadius: 10,
-  },
-
   recipeInfo: {
     flex: 1,
     gap: 6,

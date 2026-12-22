@@ -14,12 +14,12 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from 'expo-router';
 
-import { getRecipes } from '../services/recipeStorageService';
-import { recipeImages } from '../data/recipeImages';
+import { getRecipes } from '../../services/recipeStorageService';
+import { recipeImages, getRecipeImageSource } from '../../data/recipeImages';
 
-import recipeTypes from '../data/recipetypes.json';
+import recipeTypes from '../../data/recipetypes.json';
 
-import type { Recipe } from '../models/Recipe';
+import type { Recipe } from '../../models/Recipe';
 
 import { styles } from './styles/HomeScreen.styles';
 
@@ -29,10 +29,10 @@ type Props = {
 };
 
 const icons = {
-  add: require('../../assets/icons/add_icon.png'),
-  utensils: require('../../assets/icons/food_type_icon.png'),
-  down: require('../../assets/icons/arrow_down.png'),
-  right: require('../../assets/icons/arrow_right.png'),
+  add: require('../../../assets/icons/add_icon.png'),
+  utensils: require('../../../assets/icons/food_type_icon.png'),
+  down: require('../../../assets/icons/arrow_down.png'),
+  right: require('../../../assets/icons/arrow_right.png'),
 };
 
 export default function HomeScreen({ onAdd, onOpen }: Props) {
@@ -110,6 +110,8 @@ export default function HomeScreen({ onAdd, onOpen }: Props) {
 
   // Support bundled images and locally saved image URIs
   const getImageSource = (recipe: Recipe) => {
+    if (!recipe.image) return undefined;
+
     if (/^(file|content|https?|asset|data):/.test(recipe.image)) {
       return { uri: recipe.image };
     }
@@ -245,9 +247,8 @@ export default function HomeScreen({ onAdd, onOpen }: Props) {
                   accessibilityLabel={`Open ${item.title}`}
                 >
                   {/* Recipe Image */}
-                  {imageSource ? (
                     <Image
-                      source={imageSource}
+                      source={getRecipeImageSource(item.image)}
                       style={[
                         styles.recipeImage,
                         {
@@ -257,17 +258,6 @@ export default function HomeScreen({ onAdd, onOpen }: Props) {
                       ]}
                       resizeMode="cover"
                     />
-                  ) : (
-                    <View
-                      style={[
-                        styles.imagePlaceholder,
-                        {
-                          width: imageWidth,
-                          height: imageHeight,
-                        },
-                      ]}
-                    />
-                  )}
 
                   {/* Recipe Information */}
                   <View style={styles.recipeInfo}>

@@ -44,3 +44,38 @@ export const addRecipe = async (
     throw error;
   }
 };
+
+// Update a recipe
+export async function updateRecipe(
+  recipe: Recipe
+): Promise<void> {
+  const overrides = await readStorage<Record<string, Recipe>>(
+    OVERRIDES_KEY,
+    {}
+  );
+
+  await AsyncStorage.setItem(
+    OVERRIDES_KEY,
+    JSON.stringify({
+      ...overrides,
+      [recipe.id]: recipe,
+    })
+  );
+}
+
+// Delete a recipe
+export async function deleteRecipe(
+  id: string
+): Promise<void> {
+  const deletedIds = await readStorage<string[]>(
+    DELETED_KEY,
+    []
+  );
+
+  const updatedIds = [...new Set([...deletedIds, id])];
+
+  await AsyncStorage.setItem(
+    DELETED_KEY,
+    JSON.stringify(updatedIds)
+  );
+}

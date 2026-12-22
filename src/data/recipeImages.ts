@@ -13,3 +13,15 @@ export const recipeImages: Record<string, ImageSourcePropType> = {
 
   'nasi-kerabu': require('../../assets/recipes/nasi-kerabu.jpg'),
 };
+
+export function getRecipeImageSource(
+  image?: string
+): ImageSourcePropType {
+  if (!image?.trim()) return require('../../assets/icons/food_placeholder.png');
+
+  if (/^(file|content|https?|asset|data):/.test(image)) {
+    return { uri: image };
+  }
+
+  return recipeImages[image] ?? require('../../assets/icons/food_placeholder.png');
+}
