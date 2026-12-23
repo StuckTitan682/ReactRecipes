@@ -25,13 +25,6 @@ import recipeTypes from '../../data/recipetypes.json';
 
 import { styles, colors } from '../Screens/styles/AddRecipeScreen.styles';
 
-const icons = {
-  back: require('../../../assets/icons/arrow_back.png'),
-  utensils: require('../../../assets/icons/food_type_icon.png'),
-  down: require('../../../assets/icons/arrow_down.png'),
-  camera: require('../../../assets/icons/camera_icon.png'),
-};
-
 type FormErrors = {
   type?: string;
   name?: string;
@@ -59,7 +52,7 @@ export default function AddRecipeScreen() {
     recipeTypes.find(type => type.id === recipeType)?.name ??
     'Select a type';
 
-  const handlePickImage = async () => {
+  const imagePicked = async () => {
     try {
       const result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ['images'],
@@ -72,7 +65,7 @@ export default function AddRecipeScreen() {
         setImageUri(result.assets[0].uri);
       }
     } catch (error) {
-      console.error('Failed to select image:', error);
+      console.error('Unable to select image:', error);
 
       Alert.alert(
         'Image selection failed',
@@ -119,7 +112,7 @@ export default function AddRecipeScreen() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleAddRecipe = async () => {
+  const saveRecipe = async () => {
     if (saving || !validateForm()) return;
 
     setSaving(true);
@@ -156,7 +149,7 @@ export default function AddRecipeScreen() {
     }
   };
 
-  const handleBack = () => {
+  const backButtonTapped = () => {
     if (saving) return;
 
     const hasChanges =
@@ -203,16 +196,15 @@ export default function AddRecipeScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <View style={styles.container}>
-          {/* Header */}
           <View style={styles.header}>
             <Pressable
               style={styles.backButton}
-              onPress={handleBack}
+              onPress={backButtonTapped}
               accessibilityRole="button"
               accessibilityLabel="Go back"
             >
               <Image
-                source={icons.back}
+                source={require('../../../assets/icons/arrow_back.png')}
                 style={styles.backIcon}
                 resizeMode="contain"
               />
@@ -227,14 +219,12 @@ export default function AddRecipeScreen() {
             <View style={styles.headerSpacer} />
           </View>
 
-          {/* Form */}
           <ScrollView
             style={styles.flex}
             contentContainerStyle={styles.form}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
-            {/* Recipe Type */}
             <View style={styles.field}>
               <Text style={styles.label}>
                 Recipe Type
@@ -247,8 +237,8 @@ export default function AddRecipeScreen() {
                 accessibilityState={{ expanded: showTypes }}
               >
                 <Image
-                  source={icons.utensils}
-                  style={styles.utensilsIcon}
+                  source={require('../../../assets/icons/food_type_icon.png')}
+                  style={styles.recipeTypeIcon}
                   resizeMode="contain"
                 />
 
@@ -257,9 +247,9 @@ export default function AddRecipeScreen() {
                 </Text>
 
                 <Image
-                  source={icons.down}
+                  source={require('../../../assets/icons/arrow_down.png')}
                   style={[
-                    styles.chevronIcon,
+                    styles.arrowDownIcon,
                     showTypes && styles.rotatedIcon,
                   ]}
                   resizeMode="contain"
@@ -305,7 +295,6 @@ export default function AddRecipeScreen() {
               )}
             </View>
 
-            {/* Recipe Name */}
             <View style={styles.field}>
               <Text style={styles.label}>
                 Recipe Name
@@ -339,7 +328,6 @@ export default function AddRecipeScreen() {
               )}
             </View>
 
-            {/* Image */}
             <View style={styles.field}>
               <Text style={styles.label}>
                 Image
@@ -350,7 +338,7 @@ export default function AddRecipeScreen() {
                   styles.imagePicker,
                   imageUri && styles.imagePickerSelected,
                 ]}
-                onPress={handlePickImage}
+                onPress={imagePicked}
                 accessibilityRole="button"
                 accessibilityLabel={
                   imageUri
@@ -367,7 +355,7 @@ export default function AddRecipeScreen() {
                 ) : (
                   <View style={styles.imagePrompt}>
                     <Image
-                      source={icons.camera}
+                      source={require('../../../assets/icons/camera_icon.png')}
                       style={styles.cameraIcon}
                       resizeMode="contain"
                     />
@@ -392,7 +380,6 @@ export default function AddRecipeScreen() {
               )}
             </View>
 
-            {/* Ingredients */}
             <View style={styles.field}>
               <Text style={styles.label}>
                 Ingredients
@@ -428,7 +415,6 @@ export default function AddRecipeScreen() {
               )}
             </View>
 
-            {/* Steps */}
             <View style={styles.field}>
               <Text style={styles.label}>
                 Steps
@@ -464,14 +450,13 @@ export default function AddRecipeScreen() {
               )}
             </View>
 
-            {/* Add Recipe Button */}
             <Pressable
               style={({ pressed }) => [
                 styles.submitButton,
                 pressed && styles.buttonPressed,
                 saving && styles.buttonDisabled,
               ]}
-              onPress={handleAddRecipe}
+              onPress={saveRecipe}
               disabled={saving}
               accessibilityRole="button"
             >

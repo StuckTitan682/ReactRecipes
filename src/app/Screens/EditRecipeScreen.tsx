@@ -28,13 +28,6 @@ import type { Recipe } from '../../models/Recipe';
 
 import {styles, colors } from './styles/EditRecipeScreen.styles';
 
-const icons = {
-  back: require('../../../assets/icons/arrow_back.png'),
-  utensils: require('../../../assets/icons/food_type_icon.png'),
-  down: require('../../../assets/icons/arrow_down.png'),
-  camera: require('../../../assets/icons/camera_icon.png'),
-};
-
 type Props = {
   recipeId: string;
 };
@@ -64,7 +57,6 @@ export default function EditRecipeScreen({ recipeId }: Props) {
 
   const [errors, setErrors] = useState<FormErrors>({});
 
-  // Load existing recipe data
   useEffect(() => {
     let active = true;
 
@@ -125,13 +117,11 @@ export default function EditRecipeScreen({ recipeId }: Props) {
     };
   }, [recipeId]);
 
-  // Get selected recipe type name
   const selectedTypeName =
     recipeTypes.find(type => type.id === recipeType)?.name ??
     'Select a type';
 
-  // Change recipe photo
-  const handleChangePhoto = async () => {
+  const changePhotoButtonTapped = async () => {
     try {
       const result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ['images'],
@@ -154,7 +144,6 @@ export default function EditRecipeScreen({ recipeId }: Props) {
     }
   };
 
-  // Convert ingredients into an array
   const parseIngredients = (): string[] => {
     return ingredients
       .split(/[,\n]+/)
@@ -162,7 +151,6 @@ export default function EditRecipeScreen({ recipeId }: Props) {
       .filter(Boolean);
   };
 
-  // Convert steps into an array
   const parseSteps = (): string[] => {
     return steps
       .split('\n')
@@ -170,7 +158,6 @@ export default function EditRecipeScreen({ recipeId }: Props) {
       .filter(Boolean);
   };
 
-  // Validate form
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
 
@@ -195,8 +182,7 @@ export default function EditRecipeScreen({ recipeId }: Props) {
     return Object.keys(newErrors).length === 0;
   };
 
-  // Save updated recipe
-  const handleSaveChanges = async () => {
+  const saveButtonTapped = async () => {
     if (
       !recipe ||
       !recipe.id.startsWith('custom-') ||
@@ -249,7 +235,6 @@ export default function EditRecipeScreen({ recipeId }: Props) {
     }
   };
 
-  // Navigate back
   const goBack = () => {
     if (router.canGoBack()) {
       router.back();
@@ -259,7 +244,7 @@ export default function EditRecipeScreen({ recipeId }: Props) {
   };
 
   // Warn about unsaved changes
-  const handleBack = () => {
+  const backButtonTapped = () => {
     if (saving) return;
 
     const hasChanges =
@@ -303,12 +288,12 @@ export default function EditRecipeScreen({ recipeId }: Props) {
           <View style={styles.header}>
             <Pressable
               style={styles.backButton}
-              onPress={handleBack}
+              onPress={backButtonTapped}
               accessibilityRole="button"
               accessibilityLabel="Go back"
             >
               <Image
-                source={icons.back}
+                source={require('../../../assets/icons/arrow_back.png')}
                 style={styles.backIcon}
                 resizeMode="contain"
               />
@@ -366,7 +351,7 @@ export default function EditRecipeScreen({ recipeId }: Props) {
                   }}
                 >
                   <Image
-                    source={icons.utensils}
+                    source={require('../../../assets/icons/food_type_icon.png')}
                     style={styles.utensilsIcon}
                     resizeMode="contain"
                   />
@@ -376,7 +361,7 @@ export default function EditRecipeScreen({ recipeId }: Props) {
                   </Text>
 
                   <Image
-                    source={icons.down}
+                    source={require('../../../assets/icons/arrow_down.png')}
                     style={[
                       styles.chevronIcon,
                       showTypes && styles.rotatedIcon,
@@ -479,12 +464,12 @@ export default function EditRecipeScreen({ recipeId }: Props) {
                   {/* Change Photo Button */}
                   <Pressable
                     style={styles.changePhotoButton}
-                    onPress={handleChangePhoto}
+                    onPress={changePhotoButtonTapped}
                     accessibilityRole="button"
                     accessibilityLabel="Change recipe photo"
                   >
                     <Image
-                      source={icons.camera}
+                      source={require('../../../assets/icons/camera_icon.png')}
                       style={styles.cameraIcon}
                       resizeMode="contain"
                     />
@@ -573,7 +558,7 @@ export default function EditRecipeScreen({ recipeId }: Props) {
                   pressed && styles.buttonPressed,
                   saving && styles.buttonDisabled,
                 ]}
-                onPress={handleSaveChanges}
+                onPress={saveButtonTapped}
                 disabled={saving}
                 accessibilityRole="button"
               >

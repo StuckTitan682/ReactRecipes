@@ -13,10 +13,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect } from 'expo-router';
 
-import {
-  getRecipes,
-  deleteRecipe,
-} from '../../services/recipeStorageService';
+import { getRecipes, deleteRecipe } from '../../services/recipeStorageService';
 
 import { recipeImages, getRecipeImageSource } from '../../data/recipeImages';
 import recipeTypes from '../../data/recipetypes.json';
@@ -29,12 +26,6 @@ type Props = {
   recipeId: string;
 };
 
-const icons = {
-  back: require('../../../assets/icons/arrow_back.png'),
-  edit: require('../../../assets/icons/edit_icon.png'),
-  delete: require('../../../assets/icons/delete_icon.png'),
-};
-
 export default function RecipeDetailScreen({
   recipeId,
 }: Props) {
@@ -43,7 +34,7 @@ export default function RecipeDetailScreen({
   const [error, setError] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
-  // Reload when returning from the edit screen.
+  // Reload details after edit
   useFocusEffect(
     useCallback(() => {
       let active = true;
@@ -100,7 +91,7 @@ export default function RecipeDetailScreen({
     return recipeImages[image];
   };
 
-  const handleBack = () => {
+  const backButtonTapped = () => {
     if (router.canGoBack()) {
       router.back();
     } else {
@@ -108,7 +99,7 @@ export default function RecipeDetailScreen({
     }
   };
 
-  const handleEdit = () => {
+  const editButtonTapped = () => {
   if (!recipe || !recipe.id.startsWith('custom-')) return;
 
   router.push({
@@ -119,7 +110,7 @@ export default function RecipeDetailScreen({
   });
 };
 
-  const handleDelete = () => {
+  const deleteButtonTapped = () => {
     if (!recipe || deleting) return;
 
     Alert.alert(
@@ -145,7 +136,7 @@ export default function RecipeDetailScreen({
                 router.replace('/');
               }
             } catch (err) {
-              console.error('Failed to delete recipe:', err);
+              console.error('Unable to delete recipe:', err);
 
               Alert.alert(
                 'Delete failed',
@@ -160,24 +151,19 @@ export default function RecipeDetailScreen({
     );
   };
 
-  const imageSource = recipe
-    ? getImageSource(recipe.image)
-    : undefined;
-
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
 
-        {/* Top navigation */}
         <View style={styles.header}>
           <Pressable
             style={styles.backButton}
-            onPress={handleBack}
+            onPress={backButtonTapped}
             accessibilityRole="button"
             accessibilityLabel="Go back"
           >
             <Image
-              source={icons.back}
+              source={require('../../../assets/icons/arrow_back.png')}
               style={styles.backIcon}
               resizeMode="contain"
             />
@@ -191,13 +177,13 @@ export default function RecipeDetailScreen({
             <View style={styles.headerActions}>
                 <Pressable
                 style={styles.iconButton}
-                onPress={handleEdit}
+                onPress={editButtonTapped}
                 disabled={!recipe || loading || deleting}
                 accessibilityRole="button"
                 accessibilityLabel="Edit recipe"
                 >
                 <Image
-                    source={icons.edit}
+                    source={require('../../../assets/icons/edit_icon.png')}
                     style={styles.editIcon}
                     resizeMode="contain"
                 />
@@ -205,13 +191,13 @@ export default function RecipeDetailScreen({
 
                 <Pressable
                 style={styles.iconButton}
-                onPress={handleDelete}
+                onPress={deleteButtonTapped}
                 disabled={!recipe || loading || deleting}
                 accessibilityRole="button"
                 accessibilityLabel="Delete recipe"
                 >
                 <Image
-                    source={icons.delete}
+                    source={require('../../../assets/icons/delete_icon.png')}
                     style={styles.deleteIcon}
                     resizeMode="contain"
                 />
@@ -241,7 +227,6 @@ export default function RecipeDetailScreen({
             contentContainerStyle={styles.scrollContent}
             showsVerticalScrollIndicator={false}
           >
-            {/* Recipe image */}
             <View style={styles.imageContainer}>
                 <Image
                     source={getRecipeImageSource(recipe.image)}
@@ -253,19 +238,16 @@ export default function RecipeDetailScreen({
 
             <View style={styles.content}>
 
-              {/* Recipe type */}
               <View style={styles.recipeTypeContainer}>
                 <Text style={styles.recipeType}>
                   {getTypeName(recipe.type)}
                 </Text>
               </View>
 
-              {/* Recipe title */}
               <Text style={styles.recipeTitle}>
                 {recipe.title}
               </Text>
 
-              {/* Ingredients */}
               <View style={styles.section}>
                 <Text style={styles.sectionTitle}>
                   Ingredients
@@ -287,7 +269,6 @@ export default function RecipeDetailScreen({
                 ))}
               </View>
 
-              {/* Steps */}
               <View style={styles.section}>
                 <Text style={styles.sectionTitle}>
                   Steps

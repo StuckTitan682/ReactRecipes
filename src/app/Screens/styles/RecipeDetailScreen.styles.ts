@@ -82,8 +82,6 @@ export const styles = StyleSheet.create({
     tintColor: colors.primaryDark,
   },
 
-  // Scrollable content
-
   scrollView: {
     flex: 1,
   },
@@ -91,8 +89,6 @@ export const styles = StyleSheet.create({
   scrollContent: {
     paddingBottom: 24,
   },
-
-  // Recipe image
 
   imageContainer: {
     width: '100%',
@@ -111,8 +107,6 @@ export const styles = StyleSheet.create({
     height: '100%',
     backgroundColor: colors.primaryLight,
   },
-
-  // Recipe information
 
   content: {
     paddingHorizontal: 20,
@@ -140,8 +134,6 @@ export const styles = StyleSheet.create({
     letterSpacing: -0.6,
     color: colors.text,
   },
-
-  // Ingredients and steps
 
   section: {
     marginTop: 22,
@@ -188,8 +180,6 @@ export const styles = StyleSheet.create({
     fontWeight: '600',
     color: colors.primaryDark,
   },
-
-  // Loading and error states
 
   centerContent: {
     flex: 1,

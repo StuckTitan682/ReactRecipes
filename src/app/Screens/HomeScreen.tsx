@@ -28,13 +28,6 @@ type Props = {
   onOpen: (recipe: Recipe) => void;
 };
 
-const icons = {
-  add: require('../../../assets/icons/add_icon.png'),
-  utensils: require('../../../assets/icons/food_type_icon.png'),
-  down: require('../../../assets/icons/arrow_down.png'),
-  right: require('../../../assets/icons/arrow_right.png'),
-};
-
 export default function HomeScreen({ onAdd, onOpen }: Props) {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
   const [selectedType, setSelectedType] = useState('all');
@@ -44,7 +37,7 @@ export default function HomeScreen({ onAdd, onOpen }: Props) {
 
   const { width } = useWindowDimensions();
 
-  // Responsive image sizing
+  // REcipe image aspect ratio calculation
   const contentWidth = Math.min(width, 760);
   const imageWidth = Math.min(
     120,
@@ -52,7 +45,6 @@ export default function HomeScreen({ onAdd, onOpen }: Props) {
   );
   const imageHeight = imageWidth * 0.75;
 
-  // Load recipes when the screen gains focus
   useFocusEffect(
     useCallback(() => {
       let active = true;
@@ -68,7 +60,7 @@ export default function HomeScreen({ onAdd, onOpen }: Props) {
             setRecipes(data);
           }
         } catch (err) {
-          console.error('Failed to load recipes:', err);
+          console.error('Unable to load recipes:', err);
 
           if (active) {
             setError(true);
@@ -88,14 +80,14 @@ export default function HomeScreen({ onAdd, onOpen }: Props) {
     }, [])
   );
 
-  // Filter recipes by selected type
+  // Filter logic
   const filteredRecipes = recipes.filter(
     recipe =>
       selectedType === 'all' ||
       recipe.type === selectedType
   );
 
-  // Get the display name of a recipe type
+  // Recipe type name
   const getTypeName = (id: string): string => {
     return (
       recipeTypes.find(type => type.id === id)?.name ??
@@ -108,7 +100,7 @@ export default function HomeScreen({ onAdd, onOpen }: Props) {
       ? 'All Types'
       : getTypeName(selectedType);
 
-  // Support bundled images and locally saved image URIs
+  // Get recipe image
   const getImageSource = (recipe: Recipe) => {
     if (!recipe.image) return undefined;
 
@@ -119,7 +111,7 @@ export default function HomeScreen({ onAdd, onOpen }: Props) {
     return recipeImages[recipe.image];
   };
 
-  const handleTypeSelect = (type: string) => {
+  const recipeTypeSelected = (type: string) => {
     setSelectedType(type);
     setShowTypes(false);
   };
@@ -128,7 +120,6 @@ export default function HomeScreen({ onAdd, onOpen }: Props) {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
 
-        {/* Header */}
         <View style={styles.header}>
           <Text style={styles.title}>
             Recipes
@@ -141,14 +132,13 @@ export default function HomeScreen({ onAdd, onOpen }: Props) {
             accessibilityLabel="Add recipe"
           >
             <Image
-              source={icons.add}
+              source={require('../../../assets/icons/add_icon.png')}
               style={styles.addIcon}
               resizeMode="contain"
             />
           </Pressable>
         </View>
 
-        {/* Recipe Type Filter */}
         <View style={styles.filterSection}>
           <Pressable
             style={styles.filterButton}
@@ -158,7 +148,7 @@ export default function HomeScreen({ onAdd, onOpen }: Props) {
             accessibilityState={{ expanded: showTypes }}
           >
             <Image
-              source={icons.utensils}
+              source={require('../../../assets/icons/food_type_icon.png')}
               style={styles.filterIcon}
               resizeMode="contain"
             />
@@ -168,7 +158,7 @@ export default function HomeScreen({ onAdd, onOpen }: Props) {
             </Text>
 
             <Image
-              source={icons.down}
+              source={require('../../../assets/icons/arrow_down.png')}
               style={[
                 styles.dropdownIcon,
                 showTypes && styles.rotatedIcon,
@@ -177,7 +167,6 @@ export default function HomeScreen({ onAdd, onOpen }: Props) {
             />
           </Pressable>
 
-          {/* Category Dropdown */}
           {showTypes && (
             <ScrollView
               style={styles.dropdown}
@@ -189,7 +178,7 @@ export default function HomeScreen({ onAdd, onOpen }: Props) {
                   <Pressable
                     key={type.id}
                     style={styles.option}
-                    onPress={() => handleTypeSelect(type.id)}
+                    onPress={() => recipeTypeSelected(type.id)}
                     accessibilityRole="button"
                     accessibilityState={{
                       selected: selectedType === type.id,
@@ -211,7 +200,6 @@ export default function HomeScreen({ onAdd, onOpen }: Props) {
           )}
         </View>
 
-        {/* Loading / Error / Recipe List */}
         {loading ? (
           <View style={styles.centerContent}>
             <ActivityIndicator size="large" color="#89F336" />
@@ -246,7 +234,6 @@ export default function HomeScreen({ onAdd, onOpen }: Props) {
                   accessibilityRole="button"
                   accessibilityLabel={`Open ${item.title}`}
                 >
-                  {/* Recipe Image */}
                     <Image
                       source={getRecipeImageSource(item.image)}
                       style={[
@@ -259,7 +246,6 @@ export default function HomeScreen({ onAdd, onOpen }: Props) {
                       resizeMode="cover"
                     />
 
-                  {/* Recipe Information */}
                   <View style={styles.recipeInfo}>
                     <View style={styles.recipeTypeContainer}>
                       <Text style={styles.recipeType}>
@@ -273,10 +259,9 @@ export default function HomeScreen({ onAdd, onOpen }: Props) {
 
                   </View>
 
-                  {/* Navigation Arrow */}
                   <Image
-                    source={icons.right}
-                    style={styles.chevronIcon}
+                    source={require('../../../assets/icons/arrow_right.png')}
+                    style={styles.arrowForwardIcon}
                     resizeMode="contain"
                   />
                 </Pressable>

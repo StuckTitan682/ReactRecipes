@@ -29,7 +29,6 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
   },
 
-  // Header
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -72,7 +71,6 @@ export const styles = StyleSheet.create({
     width: 80,
   },
 
-  // Form
   form: {
     paddingHorizontal: 20,
     paddingTop: 20,
@@ -94,7 +92,6 @@ export const styles = StyleSheet.create({
     color: colors.danger,
   },
 
-  // Recipe type selector
   selectButton: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -108,7 +105,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
 
-  utensilsIcon: {
+  recipeTypeIcon: {
     width: 20,
     height: 20,
     tintColor: colors.text,
@@ -121,7 +118,7 @@ export const styles = StyleSheet.create({
     color: colors.text,
   },
 
-  chevronIcon: {
+  arrowDownIcon: {
     width: 16,
     height: 16,
     tintColor: colors.text,
@@ -153,7 +150,6 @@ export const styles = StyleSheet.create({
     color: colors.text,
   },
 
-  // Text inputs
   input: {
     minHeight: 48,
     paddingHorizontal: 14,
@@ -178,7 +174,6 @@ export const styles = StyleSheet.create({
     minHeight: 110,
   },
 
-  // Image picker
   imagePicker: {
     width: '100%',
     aspectRatio: 3.5,
@@ -232,7 +227,6 @@ export const styles = StyleSheet.create({
     color: colors.danger,
   },
 
-  // Save button
   submitButton: {
     minHeight: 50,
     paddingHorizontal: 16,
@@ -257,7 +251,6 @@ export const styles = StyleSheet.create({
     opacity: 0.6,
   },
 
-  // Validation
   inputError: {
     borderColor: colors.danger,
   },

@@ -168,7 +168,7 @@ export const styles = StyleSheet.create({
     color: colors.primaryDark,
   },
 
-  chevronIcon: {
+  arrowForwardIcon: {
     width: 16,
     height: 20,
     flexShrink: 0,
